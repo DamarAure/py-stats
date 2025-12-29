@@ -1,0 +1,67 @@
+PROGRAM Statistics Calculator
+
+BEGIN
+    WHILE True DO
+        DISPLAY "--- ML Fundamentals: Basic Statistics Calculator ---" 
+        DISPLAY "Type 'exit' to close the program."
+
+        // 1. INPUT DATA
+        PROMPT "Enter numbers separated by spaces: "
+        READ raw_input
+        
+        // Check if the user wants to close
+        IF raw_input EQUALS "exit" THEN
+            BREAK WHILE
+        END IF
+
+        TRY
+            // CONVERSION
+            SPLIT raw_input by whitespace into a list of strings
+            CONVERT list of strings to list of floats (data)
+
+            // VALIDATION
+            IF data is EMPTY THEN
+                DISPLAY "Error: No numbers were entered."
+                CONTINUE to next iteration
+            END IF
+
+            // 2. DATA SORTING
+            SORT data in ascending order (smallest to largest)
+            SET n = length of data
+            DISPLAY sorted data
+
+            // 3. CALCULATE MEAN
+            SET mean = (SUM of all elements in data) / n
+
+            // 4. CALCULATE MEDIAN
+            IF (n MODULO 2) EQUALS 0 THEN
+                // Even: Average of two middle elements
+                SET median = (data[n/2 - 1] + data[n/2]) / 2
+            ELSE
+                // Odd: The middle element
+                SET median = data[n/2]
+            END IF
+
+            // 5. CALCULATE RANGE
+            SET data_range = MAX(data) - MIN(data)
+
+            // 6. DISPLAY RESULTS
+            DISPLAY "Total Elements", n
+            DISPLAY "Mean", formatted mean
+            DISPLAY "Median", formatted median
+            DISPLAY "Range", formatted data_range
+
+        CATCH ValueError
+            DISPLAY "Error: Invalid input. Please enter numeric values only."
+        END TRY
+
+        // LOOP CONTROL
+        PROMPT "Calculate another set of data? (y/n): "
+        READ again
+        IF again NOT EQUALS 'y' THEN
+            DISPLAY "Exiting..."
+            BREAK WHILE
+        END IF
+
+    END WHILE
+END
